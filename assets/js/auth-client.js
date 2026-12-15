@@ -1,6 +1,25 @@
-import { Clerk, isClerkAPIResponseError } from '@clerk/clerk-js';
 import { getFavorites, setFavoritesFromSync } from './favorites.js';
 import { safeJsonParse } from './resources.js';
+
+let clerkSdkModule = null;
+async function loadClerkSdk() {
+  if (!clerkSdkModule) {
+    clerkSdkModule = await import('@clerk/clerk-js');
+  }
+  return clerkSdkModule;
+}
+
+function isClerkApiError(err) {
+  if (!err || typeof err !== 'object') return false;
+  if (typeof clerkSdkModule?.isClerkAPIResponseError === 'function') {
+    try {
+      if (clerkSdkModule.isClerkAPIResponseError(err)) return true;
+    } catch {
+      // Fall through to structural check
+    }
+  }
+  return Boolean(err.clerkError === true && Array.isArray(err.errors));
+}
 
 const DEFAULT_CLERK_APP_ID = 'app_3NNddAcQZPwNNWLXVv0g21NxQ5D';
 
@@ -195,7 +214,7 @@ function recordRateLimitAttempt(bucketKey) {
 function isRateLimitError(err) {
   if (!err) return false;
   if (err.status === 429) return true;
-  if (isClerkAPIResponseError(err) && Array.isArray(err.errors)) {
+  if (isClerkApiError(err) && Array.isArray(err.errors)) {
     return err.errors.some((e) => String(e.code || '').toLowerCase() === 'too_many_requests');
   }
   return false;
@@ -204,7 +223,7 @@ function isRateLimitError(err) {
 function mapClerkError(err, fallback = 'Something went wrong. Please try again.') {
   if (!err) return fallback;
 
-  if (isClerkAPIResponseError(err) && Array.isArray(err.errors) && err.errors.length > 0) {
+  if (isClerkApiError(err) && Array.isArray(err.errors) && err.errors.length > 0) {
     const first = err.errors[0];
     const code = String(first.code || '').toLowerCase();
     const msg = String(first.longMessage || first.message || '').trim();
@@ -641,6 +660,7 @@ export async function initAuthSession() {
     }
 
     try {
+      const { Clerk } = await loadClerkSdk();
       const clerk = new Clerk(publishableKey);
       await clerk.load({ telemetry: false });
 
@@ -1185,7 +1205,7 @@ export async function changeAccountPassword({ currentPassword, newPassword, revo
     return { ok: true };
   } catch (err) {
     if (
-      isClerkAPIResponseError(err) &&
+      isClerkApiError(err) &&
       err.errors?.some((e) => e.code === 'session_reverification_required') &&
       clerkInstance.session &&
       requiresCurrent &&
@@ -1501,7 +1521,7 @@ export async function authenticateWithOAuth(strategy, { popup = null } = {}) {
     // Ignore storage restriction errors
   }
 
-  const redirectUrl = `${window.location.origin}/sso-callback.html`;
+  const redirectUrl = `${window.location.origin}/sso-callback`;
   const redirectUrlComplete = `${window.location.origin}${returnPath}`;
   const signInResource = clerk.client.signIn;
 

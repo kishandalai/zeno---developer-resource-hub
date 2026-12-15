@@ -89,19 +89,28 @@ function getReadableTextColor(bgHex) {
   return lum > 0.179 ? '#0E0F0C' : '#FFFFFF';
 }
 
-function initNavigation() {
-  const path = window.location.pathname;
-  const pageName = path === '/' || path.endsWith('/') ? 'index.html' : path.split('/').pop();
+function normalizeRoutePage(rawPath) {
+  const cleaned = String(rawPath || '')
+    .split('#')[0]
+    .split('?')[0]
+    .replace(/\/+$/, '');
+  const segment = !cleaned || cleaned === '/' ? 'index' : cleaned.split('/').pop() || 'index';
+  const base = segment.replace(/\.html$/i, '').toLowerCase();
+  return base || 'index';
+}
 
-  const exploreChildPages = new Set(['icons.html', 'fonts.html', 'colors.html', 'open-source.html']);
+function initNavigation() {
+  const pageName = normalizeRoutePage(window.location.pathname);
+
+  const exploreChildPages = new Set(['icons', 'fonts', 'colors', 'open-source']);
 
   document.querySelectorAll('.nav-link, .mobile-nav-link').forEach((link) => {
     const href = link.getAttribute('href') || '';
-    const targetPage = href === '/' ? 'index.html' : href.replace(/^\//, '').split('#')[0];
+    const targetPage = normalizeRoutePage(href);
     const isExactMatch = targetPage === pageName;
     const isDesktopExploreParent =
       link.classList.contains('nav-link') &&
-      targetPage === 'explore.html' &&
+      targetPage === 'explore' &&
       exploreChildPages.has(pageName);
 
     if (isExactMatch || isDesktopExploreParent) {
@@ -3117,7 +3126,40 @@ function syncCopyrightYear() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+let zenoAppBooted = false;
+
+function handlePageModuleError(containerId, featureLabel, retryFn) {
+  const target = document.getElementById(containerId);
+  if (!target) return;
+  renderErrorState(target, {
+    title: `Could not load ${featureLabel}`,
+    message: 'A page script failed to load. Check your connection or refresh to try again.',
+    onRetry: retryFn,
+  });
+}
+
+function loadIconsFeature() {
+  import('./icons.js')
+    .then(({ initIconsPage }) => initIconsPage())
+    .catch(() => handlePageModuleError('icons-grid', 'icon libraries', loadIconsFeature));
+}
+
+function loadFontsFeature() {
+  import('./fonts.js')
+    .then(({ initFontsPage }) => initFontsPage())
+    .catch(() => handlePageModuleError('fonts-grid', 'font previews', loadFontsFeature));
+}
+
+function loadColorsFeature() {
+  import('./colors.js')
+    .then(({ initColorsPage }) => initColorsPage())
+    .catch(() => handlePageModuleError('palettes-grid', 'color utilities', loadColorsFeature));
+}
+
+function bootstrapApp() {
+  if (zenoAppBooted) return;
+  zenoAppBooted = true;
+
   syncCanonicalMeta();
   syncCopyrightYear();
   initTheme();
@@ -3134,13 +3176,13 @@ document.addEventListener('DOMContentLoaded', () => {
       initExplorePage();
       break;
     case 'icons':
-      import('./icons.js').then(({ initIconsPage }) => initIconsPage()).catch(() => {});
+      loadIconsFeature();
       break;
     case 'fonts':
-      import('./fonts.js').then(({ initFontsPage }) => initFontsPage()).catch(() => {});
+      loadFontsFeature();
       break;
     case 'colors':
-      import('./colors.js').then(({ initColorsPage }) => initColorsPage()).catch(() => {});
+      loadColorsFeature();
       break;
     case 'open-source':
       initOpenSourcePage();
@@ -3185,4 +3227,10 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     window.setTimeout(bootDeferredEnhancements, 80);
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrapApp, { once: true });
+} else {
+  bootstrapApp();
+}

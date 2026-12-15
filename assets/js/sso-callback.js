@@ -56,4 +56,8 @@ async function runCallback() {
   if (actionsEl) actionsEl.hidden = false;
 }
 
-runCallback();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', runCallback, { once: true });
+} else {
+  runCallback();
+}

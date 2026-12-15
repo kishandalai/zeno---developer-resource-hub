@@ -1014,10 +1014,17 @@ const DEV_BLOCKED_PATH_PATTERNS = [
   /(?:^|\/)\.(?!well-known(?:\/|$))/i,
 ];
 
+const PUBLIC_CATALOG_DATA_PATHS = new Set([
+  '/data/icons.json',
+  '/data/fonts.json',
+  '/data/colors.json',
+  '/data/open-source.json',
+]);
+
 export function createDevPathGuardMiddleware() {
   return (req: Request, res: Response, next: NextFunction): void => {
     const pathStr = String(req.path || '/');
-    if (pathStr.startsWith('/node_modules/.vite/')) {
+    if (pathStr.startsWith('/node_modules/.vite/') || PUBLIC_CATALOG_DATA_PATHS.has(pathStr)) {
       next();
       return;
     }

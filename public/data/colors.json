@@ -1,0 +1,140 @@
+{
+  "palettes": [
+    {
+      "id": "pal-zeno-editorial",
+      "name": "Zeno Forest & Lime",
+      "description": "High-contrast deep forest ink paired with crisp lime accents and clean neutral surfaces.",
+      "colors": ["#0E0F0C", "#163300", "#3D7214", "#9FE870", "#F4F6F3"],
+      "tags": ["high-contrast", "brand", "accessible", "editorial"],
+      "source": "curated",
+      "addedDate": "2026-03-14",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    },
+    {
+      "id": "pal-nordic-slate",
+      "name": "Nordic Slate",
+      "description": "Calm slate neutrals anchored by crisp cobalt blue for developer dashboards and documentation sites.",
+      "colors": ["#0F172A", "#1E293B", "#2563EB", "#93C5FD", "#F8FAFC"],
+      "tags": ["dashboard", "neutral", "blue", "ui"],
+      "source": "curated",
+      "addedDate": "2026-03-14",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    },
+    {
+      "id": "pal-warm-stone",
+      "name": "Warm Terracotta Stone",
+      "description": "Editorial charcoal and warm sand surfaces highlighted by terracotta and muted amber.",
+      "colors": ["#1C1917", "#44403C", "#C2410C", "#FDBA74", "#FAFAF9"],
+      "tags": ["editorial", "warm", "minimal", "publishing"],
+      "source": "curated",
+      "addedDate": "2026-03-15",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    },
+    {
+      "id": "pal-obsidian-emerald",
+      "name": "Obsidian Terminal",
+      "description": "Dark-mode developer palette with crisp emerald success tones and readable muted slate secondary text.",
+      "colors": ["#090D0B", "#141D18", "#10B981", "#6EE7B7", "#ECFDF5"],
+      "tags": ["dark-mode", "cli", "emerald", "developer"],
+      "source": "curated",
+      "addedDate": "2026-03-16",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    },
+    {
+      "id": "pal-coastal-teal",
+      "name": "Coastal Teal",
+      "description": "Balanced ocean teal scale designed for fintech, analytics charts, and clean data visualization.",
+      "colors": ["#042F2E", "#115E59", "#0D9488", "#5EEAD4", "#F0FDFA"],
+      "tags": ["analytics", "teal", "clean", "charts"],
+      "source": "curated",
+      "addedDate": "2026-03-17",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    },
+    {
+      "id": "pal-indigo-paper",
+      "name": "Indigo Ink & Paper",
+      "description": "Deep ink indigo paired with subtle lavender tint surfaces for clean SaaS marketing pages.",
+      "colors": ["#1E1B4B", "#3730A3", "#4F46E5", "#A5B4FC", "#EEF2FF"],
+      "tags": ["saas", "indigo", "accessible", "marketing"],
+      "source": "curated",
+      "addedDate": "2026-03-18",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "color-radix",
+      "name": "Radix Colors",
+      "category": "Colors & Gradients",
+      "subCategory": "Accessible Scale System",
+      "description": "12-step light and dark color scales carefully tuned for WCAG AA/AAA text contrast and component states.",
+      "url": "https://www.radix-ui.com/colors",
+      "docsUrl": "https://www.radix-ui.com/colors/docs/overview/installation",
+      "license": "MIT",
+      "attribution": "WorkOS / Radix UI",
+      "source": "curated",
+      "tags": ["wcag", "scales", "dark-mode", "design-tokens"],
+      "featured": true,
+      "addedDate": "2026-03-10",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    },
+    {
+      "id": "color-oklch",
+      "name": "OKLCH Color Picker",
+      "category": "Colors & Gradients",
+      "subCategory": "Perceptual Color Tool",
+      "description": "Interactive OKLCH picker and converter by Evil Martians for perceptually uniform CSS color palettes.",
+      "url": "https://oklch.com",
+      "docsUrl": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl",
+      "license": "MIT",
+      "attribution": "Evil Martians",
+      "source": "curated",
+      "tags": ["oklch", "p3", "css", "perceptual"],
+      "featured": true,
+      "addedDate": "2026-03-11",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    },
+    {
+      "id": "color-tailwind-palette",
+      "name": "Tailwind CSS Colors",
+      "category": "Colors & Gradients",
+      "subCategory": "Utility Color Reference",
+      "description": "Production-tested 50–950 color ramp reference in OKLCH and HEX for consistent web UI theming.",
+      "url": "https://tailwindcss.com/docs/colors",
+      "docsUrl": "https://tailwindcss.com/docs/colors",
+      "license": "MIT",
+      "attribution": "Tailwind Labs",
+      "source": "curated",
+      "tags": ["tailwind", "scales", "tokens", "css"],
+      "featured": false,
+      "addedDate": "2026-03-12",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    },
+    {
+      "id": "color-realtime",
+      "name": "Realtime Colors",
+      "category": "Colors & Gradients",
+      "subCategory": "Live Theme Visualizer",
+      "description": "Preview text, background, primary, and accent colors directly on a live layout with contrast checks.",
+      "url": "https://www.realtimecolors.com",
+      "docsUrl": "https://www.realtimecolors.com/docs",
+      "license": "Free",
+      "attribution": "Juxtopposed",
+      "source": "curated",
+      "tags": ["preview", "theme", "contrast", "ui"],
+      "featured": false,
+      "addedDate": "2026-03-13",
+      "lastUpdated": "2026-12-12",
+      "verified": true
+    }
+  ]
+}

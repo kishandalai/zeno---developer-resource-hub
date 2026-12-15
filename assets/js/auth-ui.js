@@ -2359,14 +2359,32 @@ function buildAccountModal() {
     const btn = document.getElementById('zeno-download-data-btn');
     setButtonLoading(btn, true, 'Download my data (JSON)', 'Preparing...');
     try {
-      const response = await fetch('/api/user/export', { credentials: 'include' });
-      if (!response.ok) {
-        if (response.status === 429) {
-          throw new Error('Too many export requests. Please wait a few minutes and try again.');
+      const authState = getAuthState();
+      let blob;
+      if (authState.serverConfigured) {
+        const response = await fetch('/api/user/export', { credentials: 'include' });
+        if (!response.ok) {
+          if (response.status === 429) {
+            throw new Error('Too many export requests. Please wait a few minutes and try again.');
+          }
+          throw new Error('Unable to export account data right now.');
         }
-        throw new Error('Unable to export account data right now.');
+        blob = await response.blob();
+      } else {
+        const localExport = {
+          exportedAt: new Date().toISOString(),
+          source: 'zeno-browser-storage',
+          account: authState.user
+            ? {
+                id: authState.user.id,
+                name: authState.user.name,
+                email: authState.user.email,
+              }
+            : null,
+          favorites: getFavorites(),
+        };
+        blob = new Blob([JSON.stringify(localExport, null, 2)], { type: 'application/json' });
       }
-      const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -2388,6 +2406,15 @@ function buildAccountModal() {
 
   document.getElementById('zeno-delete-account-btn')?.addEventListener('click', async () => {
     setAccountAlert('');
+    const authState = getAuthState();
+    if (!authState.serverConfigured) {
+      setAccountAlert(
+        'Server-side account purge requires the full-stack server deployment. You can sign out or clear your local browser data from Privacy & Cookies settings.',
+        'error',
+      );
+      return;
+    }
+
     const confirmed = window.confirm(
       'Are you sure you want to permanently delete your Zeno account? This will erase all your saved bookmarks, resource submissions, admin records, and remove your account profile from Clerk authentication. This action cannot be undone.',
     );

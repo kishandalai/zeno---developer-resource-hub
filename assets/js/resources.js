@@ -722,16 +722,22 @@ export function getSafeErrorMessage(err, fallback = 'Something went wrong. Pleas
 
 async function fetchJson(path, { retries = 1, timeoutMs = 8000, onProgress = null } = {}) {
   let lastError = null;
+  const cleanBasePath = String(path || '').split('?')[0];
   for (let attempt = 0; attempt <= retries; attempt += 1) {
+    const requestUrl = attempt > 0 && cleanBasePath && cleanBasePath !== path ? cleanBasePath : path;
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = controller ? window.setTimeout(() => controller.abort(), timeoutMs) : null;
     try {
-      const res = await fetch(path, controller ? { signal: controller.signal } : undefined);
+      const res = await fetch(requestUrl, controller ? { signal: controller.signal } : undefined);
       if (timer) window.clearTimeout(timer);
       if (!res.ok) {
         if (res.status === 429) {
           throw new Error('Too many requests right now. Please wait a moment and try again.');
         }
+        throw new Error('Unable to load the catalog right now. Please try again.');
+      }
+      const contentType = String(res.headers.get('content-type') || '').toLowerCase();
+      if (contentType.includes('text/html')) {
         throw new Error('Unable to load the catalog right now. Please try again.');
       }
       const total = Number(res.headers.get('content-length') || 0);
@@ -758,11 +764,18 @@ async function fetchJson(path, { retries = 1, timeoutMs = 8000, onProgress = nul
           merged.set(chunk, offset);
           offset += chunk.byteLength;
         }
-        const text = new TextDecoder().decode(merged);
+        const text = new TextDecoder().decode(merged).trim();
+        if (!text || text.startsWith('<')) {
+          throw new Error('Unable to load the catalog right now. Please try again.');
+        }
         onProgress({ loaded, total: total || loaded, ratio: 1 });
         return safeJsonParse(text);
       }
-      const json = await res.json();
+      const rawText = (await res.text()).trim();
+      if (!rawText || rawText.startsWith('<')) {
+        throw new Error('Unable to load the catalog right now. Please try again.');
+      }
+      const json = safeJsonParse(rawText);
       if (typeof onProgress === 'function') {
         onProgress({ loaded: 1, total: 1, ratio: 1 });
       }

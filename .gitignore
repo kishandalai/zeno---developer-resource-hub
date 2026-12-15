@@ -6,7 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
-data/
+/data/
+!public/data/
+!public/data/*.json
 *.db
 *.db-wal
 *.db-shm
