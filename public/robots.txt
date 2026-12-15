@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /sso-callback
+Disallow: /sso-callback.html
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fonts & Typography Previewer — Zeno</title>
+    <meta name="description" content="Preview Google Fonts live with custom text, weight, size, line height, and letter spacing controls. Compare font pairings and copy ready-to-use CSS." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#9fe870" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zeno" />
+    <meta property="og:title" content="Fonts & Typography Previewer — Zeno" />
+    <meta property="og:description" content="Preview Google Fonts live with custom text, weight, size, line height, and letter spacing controls. Compare font pairings and copy ready-to-use CSS." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fonts & Typography Previewer — Zeno" />
+    <meta name="twitter:description" content="Preview Google Fonts live with custom text, weight, size, line height, and letter spacing controls. Compare font pairings and copy ready-to-use CSS." />
+    <script src="/assets/js/theme-boot.js"></script>
+    <link rel="stylesheet" href="/assets/css/variables.css" />
+    <link rel="stylesheet" href="/assets/css/global.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Zeno Font Previewer & Pairing Tool",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "description": "Live Google Fonts tester with custom text, font pairing comparison, and CSS declaration export."
+      }
+    </script>
+  </head>
+  <body data-page="fonts">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/index.html" class="brand-link" aria-label="Zeno Home">
+          <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14L5 18h14" /></svg></span>
+          <span class="brand-wordmark">Zeno</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/explore.html" class="nav-link">Explore</a>
+          <a href="/about.html" class="nav-link">About</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <a href="/favorites.html" class="icon-btn" aria-label="Saved favorites">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg>
+            <span class="fav-count-indicator" data-fav-count data-count="0"></span>
+          </a>
+          <button type="button" class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="/index.html" class="mobile-nav-link">Home</a>
+          <a href="/explore.html" class="mobile-nav-link">Explore</a>
+          <a href="/icons.html" class="mobile-nav-link">Icons</a>
+          <a href="/fonts.html" class="mobile-nav-link">Fonts &amp; Typography</a>
+          <a href="/colors.html" class="mobile-nav-link">Colors &amp; Gradients</a>
+          <a href="/open-source.html" class="mobile-nav-link">Open Source</a>
+          <a href="/about.html" class="mobile-nav-link">About</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="band band-hero" style="padding-bottom: var(--space-2xl);">
+        <div class="container" style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <h1 class="display-xl">Fonts &amp; typography</h1>
+          <p class="body-lg">
+            Preview Google Fonts live, test pairings, and copy ready-to-use CSS.
+          </p>
+        </div>
+      </section>
+
+      <!-- Built-in Font Previewer -->
+      <section class="band band-sage" id="font-previewer-section" style="padding-top: 0;">
+        <div class="container">
+          <div class="card card-bordered" style="gap: var(--space-xl);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-md);">
+              <div class="filter-bar" data-sliding-tabs role="group" aria-label="Previewer mode">
+                <button type="button" class="filter-tab is-active" id="mode-single-btn">Single font tester</button>
+                <button type="button" class="filter-tab" id="mode-compare-btn">Compare font pairing</button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                <button type="button" class="btn btn-ghost btn-sm" data-sample-preset="Design systems scale when typography, spacing, and contrast work together cleanly.">Editorial</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-sample-preset="Sphinx of black quartz, judge my vow. 0123456789">Pangram</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-sample-preset="const ratio = (lighter + 0.05) / (darker + 0.05); // 14.21:1">Code</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="font-sample-input" class="field-label">Custom preview text</label>
+              <input type="text" id="font-sample-input" class="input" placeholder="Enter your own heading or sentence to test..." />
+            </div>
+
+            <!-- Single Font Controls -->
+            <div id="font-single-controls" class="font-controls-grid">
+              <div class="field-group">
+                <label for="font-family-select" class="field-label">Font family</label>
+                <select id="font-family-select" class="select"></select>
+              </div>
+
+              <div class="field-group">
+                <label for="font-weight-select" class="field-label">Weight</label>
+                <select id="font-weight-select" class="select"></select>
+              </div>
+
+              <div class="field-group">
+                <label for="font-size-slider" class="field-label">Font size: <span id="font-size-value" class="mono tabular-nums">36px</span></label>
+                <input type="range" id="font-size-slider" class="range-slider" min="14" max="88" value="36" />
+              </div>
+
+              <div class="field-group">
+                <label for="font-lh-slider" class="field-label">Line height: <span id="font-lh-value" class="mono tabular-nums">1.25</span></label>
+                <input type="range" id="font-lh-slider" class="range-slider" min="0.9" max="2.1" step="0.05" value="1.25" />
+              </div>
+
+              <div class="field-group" style="grid-column: 1 / -1; max-width: 340px;">
+                <label for="font-ls-slider" class="field-label">Letter spacing: <span id="font-ls-value" class="mono tabular-nums">-0.020em</span></label>
+                <input type="range" id="font-ls-slider" class="range-slider" min="-0.06" max="0.16" step="0.005" value="-0.02" />
+              </div>
+            </div>
+
+            <!-- Pairing Comparison Controls -->
+            <div id="font-compare-controls" class="grid-2" hidden>
+              <div class="field-group">
+                <label for="compare-heading-select" class="field-label">Heading font</label>
+                <select id="compare-heading-select" class="select"></select>
+              </div>
+              <div class="field-group">
+                <label for="compare-body-select" class="field-label">Body font</label>
+                <select id="compare-body-select" class="select"></select>
+              </div>
+            </div>
+
+            <p id="font-load-status" class="caption status-line-reserve" aria-live="polite"></p>
+
+            <!-- Live Preview Stage (Single) -->
+            <div class="font-stage" id="font-single-stage">
+              <div id="font-preview-meta" class="caption" style="margin-bottom: var(--space-md);"></div>
+              <div id="font-preview-text"></div>
+            </div>
+
+            <!-- Live Preview Stage (Pairing) -->
+            <div class="font-stage" id="font-compare-stage" hidden>
+              <div id="compare-meta-label" class="caption" style="margin-bottom: var(--space-lg);"></div>
+              <div style="max-width: 66ch; display:flex; flex-direction:column; gap: var(--space-md);">
+                <h2 id="compare-heading-preview" style="font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.08; margin: 0;"></h2>
+                <p id="compare-body-preview" style="font-size: 1.0625rem; line-height: 1.6; margin: 0; color: var(--color-body);">
+                  Consistent typographic hierarchy guides readers through documentation, dashboards, and developer interfaces without visual noise. Pair a strong display voice with a calm, legible body face to separate scanning landmarks from long-form detail.
+                </p>
+              </div>
+            </div>
+
+            <!-- CSS Export -->
+            <div style="display:flex; flex-direction:column; gap: var(--space-sm);">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap: var(--space-md); flex-wrap:wrap;">
+                <span class="field-label" style="margin:0;">CSS declaration</span>
+                <button type="button" class="btn btn-primary btn-sm" id="copy-font-css-btn" data-magnetic><span data-copy-label>Copy CSS</span></button>
+              </div>
+              <pre class="code-block"><code id="font-css-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Google Fonts & Fontsource Directory -->
+      <section class="band band-sage" style="padding-top: 0;">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 class="display-md">Fonts directory</h2>
+              <p class="body-md">Click any font card to load it in the previewer.</p>
+            </div>
+            <div class="filter-bar filter-bar-scroll" data-sliding-tabs role="group" aria-label="Filter fonts by classification">
+              <button type="button" class="filter-tab is-active" data-font-class-filter="all">All</button>
+              <button type="button" class="filter-tab" data-font-class-filter="Sans-serif">Sans-serif</button>
+              <button type="button" class="filter-tab" data-font-class-filter="Display">Display</button>
+              <button type="button" class="filter-tab" data-font-class-filter="Serif">Serif</button>
+              <button type="button" class="filter-tab" data-font-class-filter="Monospace">Monospace</button>
+            </div>
+          </div>
+
+          <div class="filter-controls-row" style="margin-bottom: var(--space-md);">
+            <div class="filter-search-field">
+              <label for="fonts-gallery-search" class="sr-only">Search fonts by family or style</label>
+              <input type="search" id="fonts-gallery-search" class="input" placeholder="Search 200+ fonts by family or style..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="results-summary" style="margin-bottom: var(--space-md);">
+            <span id="fonts-gallery-count" class="tabular-nums">Loading font families...</span>
+            <span id="fonts-live-status" class="live-status-hint" aria-live="polite">Google Fonts &amp; Fontsource catalog</span>
+          </div>
+
+          <div class="grid-3" id="fonts-gallery-grid">
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+          </div>
+
+          <nav id="fonts-pagination" class="pagination-bar" aria-label="Fonts pagination" hidden></nav>
+        </div>
+      </section>
+
+      <!-- Typography & Pairing Resources -->
+      <section class="band band-white">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 class="display-md">Typography &amp; pairing references</h2>
+              <p class="body-md">Self-hosting packages, scale calculators, and pairing guides.</p>
+            </div>
+          </div>
+          <div class="grid-3" id="typography-resources-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <a href="/index.html" class="brand-link" aria-label="Zeno Home">
+              <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14L5 18h14" /></svg></span>
+              <span class="brand-wordmark" style="color: var(--color-dark-ink);">Zeno</span>
+            </a>
+            <p class="body-sm" style="color: var(--color-dark-body); max-width: 34ch;">Discover resources. Create faster. Build better.</p>
+          </div>
+          <div>
+            <h3 class="footer-heading">Categories</h3>
+            <ul class="footer-links">
+              <li><a href="/icons.html">Icons</a></li>
+              <li><a href="/fonts.html">Fonts &amp; Typography</a></li>
+              <li><a href="/colors.html">Colors &amp; Gradients</a></li>
+              <li><a href="/open-source.html">Open Source</a></li>
+              <li><a href="/explore.html">Explore All</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">Tools</h3>
+            <ul class="footer-links">
+              <li><a href="/icons.html#icon-workbench">SVG Icon Browser</a></li>
+              <li><a href="/fonts.html#font-previewer-section">Font Previewer</a></li>
+              <li><a href="/colors.html#palette-generator-section">Palette Generator</a></li>
+              <li><a href="/colors.html#contrast-checker-section">WCAG Contrast Checker</a></li>
+              <li><a href="/favorites.html">Saved Favorites</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">Project &amp; Legal</h3>
+            <ul class="footer-links">
+              <li><a href="/about.html">About Zeno</a></li>
+              <li><a href="/about.html#submit">Submit a Resource</a></li>
+              <li><a href="/privacy.html">Privacy Policy</a></li>
+              <li><a href="/terms.html">Terms &amp; Conditions</a></li>
+              <li><a href="/cookies.html">Cookie Policy</a></li>
+              <li><a href="/licenses.html">Licenses &amp; Attribution</a></li>
+              <li><a href="/about.html#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-copyright-year>2026</span> Zeno Developer Resource Hub</span>
+          <span>Google Fonts loaded on demand with graceful system fallbacks</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

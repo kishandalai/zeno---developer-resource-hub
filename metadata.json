@@ -1,0 +1,6 @@
+{
+  "name": "Zeno — Developer Resource Hub",
+  "description": "Discover curated icon libraries, Google Fonts previewing, color and gradient utilities, and verified open-source developer resources in one workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

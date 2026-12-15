@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Zeno Design Tokens — Wise Design System (getdesign.md)
+   Two Modes, Token-Driven Elevation (Light: Soft Air Shadows, Dark: Lighter Surfaces)
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent (Wise Green) */
+  --color-primary: #9fe870;
+  --color-on-primary: #0e0f0c;
+  --color-on-primary-tint: rgba(14, 15, 12, 0.1);
+  --color-on-primary-border: rgba(14, 15, 12, 0.16);
+  --color-primary-active: #cdffad;
+  --color-primary-neutral: #c5edab;
+  --color-on-primary-neutral: #0e0f0c;
+  --color-primary-pale: #e2f6d5;
+  --color-primary-tint: rgba(159, 232, 112, 0.18);
+  --color-primary-tint-border: rgba(22, 51, 0, 0.18);
+
+  /* Surface Elevation Scale (Light Mode) */
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #e8ebe6;
+  --color-surface-card: #ffffff;
+  --color-surface-card-soft: #e8ebe6;
+  --color-card-border: transparent;
+  --color-card-border-hover: transparent;
+  --color-card-hover: #ffffff;
+  --color-card-soft-hover: #e8ebe6;
+  --color-surface-sunken: #e8ebe6;
+  --color-surface-subtle: #f3f5f1;
+  --color-surface-elevated: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-hover: #ffffff;
+  --color-overlay-hover: #e8ebe6;
+  --color-row-hover: #e8ebe6;
+  --color-nav-active-bg: #e2f6d5;
+  --color-header-btn-bg: #ffffff;
+  --color-header-btn-hover: #e8ebe6;
+  --color-btn-secondary-bg: #e8ebe6;
+  --color-btn-tertiary-bg: #ffffff;
+  --color-btn-tertiary-hover: #e8ebe6;
+  --color-ghost-hover: #e8ebe6;
+  --color-input-bg: #ffffff;
+  --color-backdrop: rgba(14, 15, 12, 0.52);
+
+  /* Text & Ink (>= 4.5:1 WCAG AA across all surfaces) */
+  --color-ink: #0e0f0c;
+  --color-ink-deep: #163300;
+  --color-accent-text: #163300;
+  --color-accent-control: #0e0f0c;
+  --color-body: #434642;
+  --color-mute: #575a56;
+  --color-mute-raw: #616460;
+
+  /* Borders */
+  --color-border-strong: #0e0f0c;
+  --color-border-input: #0e0f0c;
+  --color-border-subtle: rgba(14, 15, 12, 0.12);
+  --color-border-elevated: rgba(14, 15, 12, 0.14);
+  --color-border-hover: #0e0f0c;
+  --color-border-faint: rgba(14, 15, 12, 0.08);
+
+  /* Semantic */
+  --color-positive: #2ead4b;
+  --color-positive-text: #166a2e;
+  --color-positive-deep: #054d28;
+  --color-positive-bg: #e2f6d5;
+  --color-positive-surface: #177330;
+  --color-on-positive: #f4f7f2;
+  --color-warning: #ffd11a;
+  --color-warning-deep: #b86700;
+  --color-warning-text: #854d00;
+  --color-warning-content: #4a3b1c;
+  --color-negative: #c92a30;
+  --color-negative-deep: #a72027;
+  --color-negative-text: #b82329;
+  --color-negative-darkest: #a7000d;
+  --color-negative-bg: #320707;
+  --color-negative-on-bg: #f5f7f3;
+  --color-on-danger: #f5f7f3;
+
+  /* Semantic Alert & Status Tints */
+  --color-error-tint: rgba(208, 50, 56, 0.09);
+  --color-error-tint-border: rgba(208, 50, 56, 0.26);
+  --color-error-tint-text: #a72027;
+  --color-success-tint: #e2f6d5;
+  --color-success-tint-border: rgba(22, 106, 46, 0.26);
+  --color-success-tint-text: #054d28;
+
+  /* Tertiary Illustration Accents */
+  --color-accent-orange: #ffc091;
+  --color-accent-cyan: #38c8ff;
+
+  /* Polarity-Flipped Bands, Dark Cards & Code Surfaces */
+  --color-dark-surface: #0e0f0c;
+  --color-dark-surface-alt: #161914;
+  --color-dark-card-surface: #0e0f0c;
+  --color-code-surface: #0e0f0c;
+  --color-dark-ink: #e5e8e2;
+  --color-dark-body: #b7bdb4;
+  --color-dark-border: rgba(229, 232, 226, 0.16);
+
+  /* Toast Surface Tokens */
+  --color-toast-surface: #0e0f0c;
+  --color-toast-ink: #e5e8e2;
+  --color-toast-border: rgba(229, 232, 226, 0.16);
+  --color-toast-success-border: rgba(159, 232, 112, 0.42);
+  --color-toast-error-border: rgba(242, 92, 98, 0.56);
+  --color-toast-info-bg: rgba(229, 232, 226, 0.14);
+
+  /* Skeleton Shimmer Tokens */
+  --color-shimmer-base: rgba(14, 15, 12, 0.05);
+  --color-shimmer-mid: rgba(14, 15, 12, 0.11);
+
+  /* Typography Families */
+  --font-display: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing Scale (4px base) */
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+
+  /* Border Radius Scale */
+  --radius-none: 0px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --header-height: 72px;
+
+  /* Shadows & Elevation (Light Mode Only — Dark Mode uses lighter surfaces) */
+  --shadow-air-sm: 0 8px 20px rgba(14, 15, 12, 0.06), 0 2px 6px rgba(14, 15, 12, 0.04);
+  --shadow-air: 0 18px 36px rgba(14, 15, 12, 0.09), 0 4px 12px rgba(14, 15, 12, 0.05);
+  --shadow-card: 0 12px 28px rgba(14, 15, 12, 0.08), 0 2px 8px rgba(14, 15, 12, 0.04);
+  --shadow-modal: 0 24px 64px rgba(14, 15, 12, 0.22);
+  --shadow-toast: 0 12px 32px rgba(14, 15, 12, 0.18);
+  --shadow-pill: 0 2px 6px rgba(14, 15, 12, 0.08);
+  --shadow-focus-ring: 0 0 0 3px var(--color-primary-pale);
+  --shadow-invalid-ring: 0 0 0 3px rgba(208, 50, 56, 0.16);
+  --shadow-swatch-ring: 0 0 0 2px var(--color-ink);
+  --shadow-footer-bleed: 0 64px 0 var(--color-dark-surface);
+  --spotlight-color: rgba(159, 232, 112, 0.16);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+
+  color-scheme: light;
+}
+
+/* Dark Theme — Stepped Lighter Surface Elevation (Zero Drop Shadows), Softened Text (>= 4.5:1) */
+[data-theme="dark"] {
+  --color-primary: #9fe870;
+  --color-on-primary: #0e0f0c;
+  --color-on-primary-tint: rgba(14, 15, 12, 0.12);
+  --color-on-primary-border: rgba(14, 15, 12, 0.2);
+  --color-primary-active: #cdffad;
+  --color-primary-neutral: #2b4519;
+  --color-on-primary-neutral: #e5e8e2;
+  --color-primary-pale: #24341c;
+  --color-primary-tint: rgba(159, 232, 112, 0.14);
+  --color-primary-tint-border: rgba(159, 232, 112, 0.28);
+
+  /* Progressive Lighter Surface Ladder */
+  --color-canvas: #10120f;
+  --color-canvas-soft: #161914;
+  --color-surface-card: #1d211b;
+  --color-surface-card-soft: #1d211b;
+  --color-card-border: rgba(229, 232, 226, 0.12);
+  --color-card-border-hover: rgba(229, 232, 226, 0.26);
+  --color-card-hover: #252b22;
+  --color-card-soft-hover: #252b22;
+  --color-surface-sunken: #1b1f19;
+  --color-surface-subtle: #242921;
+  --color-surface-hover: #252b22;
+  --color-surface-elevated: #292f25;
+  --color-surface-raised: #32392d;
+  --color-overlay-hover: #32392d;
+  --color-row-hover: #1d211b;
+  --color-nav-active-bg: #2c3d23;
+  --color-header-btn-bg: #1d211b;
+  --color-header-btn-hover: #252b22;
+  --color-btn-secondary-bg: #242921;
+  --color-btn-tertiary-bg: #1d211b;
+  --color-btn-tertiary-hover: #292f25;
+  --color-ghost-hover: #292f25;
+  --color-input-bg: #151813;
+  --color-backdrop: rgba(6, 8, 5, 0.72);
+
+  /* Softened Dark-Mode Ink (Anti-Glare Warm Off-White, >= 4.5:1 even on #32392d) */
+  --color-ink: #e5e8e2;
+  --color-ink-deep: #c2e8a8;
+  --color-accent-text: #9fe870;
+  --color-accent-control: #9fe870;
+  --color-body: #bcc1b8;
+  --color-mute: #9ea49b;
+  --color-mute-raw: #9ca299;
+
+  /* Crisp Hairline Borders for Shadow-Free Layer Separation */
+  --color-border-strong: rgba(229, 232, 226, 0.32);
+  --color-border-input: rgba(229, 232, 226, 0.24);
+  --color-border-subtle: rgba(229, 232, 226, 0.12);
+  --color-border-elevated: rgba(229, 232, 226, 0.18);
+  --color-border-hover: rgba(229, 232, 226, 0.26);
+  --color-border-faint: rgba(229, 232, 226, 0.08);
+
+  /* Semantic */
+  --color-positive: #5fd379;
+  --color-positive-text: #8ee068;
+  --color-positive-deep: #c2e8a8;
+  --color-positive-bg: #1b3610;
+  --color-positive-surface: #9fe870;
+  --color-on-positive: #0e0f0c;
+  --color-warning: #ffd11a;
+  --color-warning-deep: #ecc268;
+  --color-warning-text: #ecc268;
+  --color-warning-content: #f2dfa4;
+  --color-negative: #c92a30;
+  --color-negative-deep: #b0252b;
+  --color-negative-text: #f29699;
+  --color-negative-darkest: #f29699;
+  --color-negative-bg: #3b1718;
+  --color-negative-on-bg: #f5e6e6;
+  --color-on-danger: #f5f7f3;
+
+  --color-error-tint: rgba(240, 90, 96, 0.14);
+  --color-error-tint-border: rgba(242, 150, 153, 0.34);
+  --color-error-tint-text: #f7b0b3;
+  --color-success-tint: rgba(159, 232, 112, 0.14);
+  --color-success-tint-border: rgba(159, 232, 112, 0.3);
+  --color-success-tint-text: #b6ef91;
+
+  /* Polarity Bands, Dark Cards & Code Blocks */
+  --color-dark-surface: #161914;
+  --color-dark-surface-alt: #10120f;
+  --color-dark-card-surface: #1d211b;
+  --color-code-surface: #121510;
+  --color-dark-ink: #e5e8e2;
+  --color-dark-body: #b7bdb4;
+  --color-dark-border: rgba(229, 232, 226, 0.14);
+
+  /* Toast Elevation (Lighter than Cards & Modals, Zero Shadow) */
+  --color-toast-surface: #2e352a;
+  --color-toast-ink: #e5e8e2;
+  --color-toast-border: rgba(229, 232, 226, 0.2);
+  --color-toast-success-border: rgba(159, 232, 112, 0.44);
+  --color-toast-error-border: rgba(242, 150, 153, 0.5);
+  --color-toast-info-bg: rgba(229, 232, 226, 0.12);
+
+  /* Skeleton Shimmer Tokens */
+  --color-shimmer-base: rgba(229, 232, 226, 0.06);
+  --color-shimmer-mid: rgba(229, 232, 226, 0.12);
+
+  /* Zero Shadows in Dark Mode */
+  --shadow-air-sm: none;
+  --shadow-air: none;
+  --shadow-card: none;
+  --shadow-modal: none;
+  --shadow-toast: none;
+  --shadow-pill: none;
+  --shadow-focus-ring: 0 0 0 3px var(--color-primary-tint);
+  --shadow-invalid-ring: 0 0 0 3px rgba(242, 150, 153, 0.22);
+  --shadow-swatch-ring: 0 0 0 2px var(--color-ink);
+  --shadow-footer-bleed: none;
+  --spotlight-color: rgba(159, 232, 112, 0.09);
+
+  color-scheme: dark;
+}

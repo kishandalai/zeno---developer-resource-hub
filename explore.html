@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore All Developer Resources — Zeno</title>
+    <meta name="description" content="Search and filter across all Zeno developer resources including icon libraries, Google Fonts, typography guides, color systems, and open-source tools." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#9fe870" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zeno" />
+    <meta property="og:title" content="Explore All Developer Resources — Zeno" />
+    <meta property="og:description" content="Search and filter across all Zeno developer resources including icon libraries, Google Fonts, typography guides, color systems, and open-source tools." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Explore All Developer Resources — Zeno" />
+    <meta name="twitter:description" content="Search and filter across all Zeno developer resources including icon libraries, Google Fonts, typography guides, color systems, and open-source tools." />
+    <script src="/assets/js/theme-boot.js"></script>
+    <link rel="stylesheet" href="/assets/css/variables.css" />
+    <link rel="stylesheet" href="/assets/css/global.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css" />
+  </head>
+  <body data-page="explore">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/index.html" class="brand-link" aria-label="Zeno Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14L5 18h14" /></svg>
+          </span>
+          <span class="brand-wordmark">Zeno</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/explore.html" class="nav-link">Explore</a>
+          <a href="/about.html" class="nav-link">About</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <a href="/favorites.html" class="icon-btn" aria-label="Saved favorites">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg>
+            <span class="fav-count-indicator" data-fav-count data-count="0"></span>
+          </a>
+          <button type="button" class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="/index.html" class="mobile-nav-link">Home</a>
+          <a href="/explore.html" class="mobile-nav-link">Explore</a>
+          <a href="/icons.html" class="mobile-nav-link">Icons</a>
+          <a href="/fonts.html" class="mobile-nav-link">Fonts &amp; Typography</a>
+          <a href="/colors.html" class="mobile-nav-link">Colors &amp; Gradients</a>
+          <a href="/open-source.html" class="mobile-nav-link">Open Source</a>
+          <a href="/about.html" class="mobile-nav-link">About</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="band band-hero" style="padding-bottom: var(--space-3xl);">
+        <div class="container" style="display:flex; flex-direction:column; gap: var(--space-lg);">
+          <h1 class="display-xl">Explore resources</h1>
+          <p class="body-lg">Search icons, fonts, color tools, and open-source projects in one place.</p>
+
+          <div class="filter-controls-row">
+            <div class="filter-search-field">
+              <label for="explore-search-input" class="sr-only">Filter resources by name, description, or tag</label>
+              <input type="search" id="explore-search-input" class="input" placeholder="Filter by name, description, tag, or language..." autocomplete="off" />
+            </div>
+            <div class="filter-action-group">
+              <label for="explore-sort-select" class="sr-only">Sort resources</label>
+              <select id="explore-sort-select" class="select" style="width: auto; min-width: 184px;">
+                <option value="featured">Sort: Featured first</option>
+                <option value="recent">Sort: Recently added</option>
+                <option value="updated">Sort: Recently updated</option>
+                <option value="name">Sort: Name (A–Z)</option>
+                <option value="name-desc">Sort: Name (Z–A)</option>
+              </select>
+              <button type="button" id="explore-filters-toggle" class="filter-toggle-btn" aria-expanded="false" aria-controls="explore-filters-panel">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="11" x2="13" y1="18" y2="18"/></svg>
+                <span>Filters</span>
+                <span class="filter-active-badge tabular-nums" id="explore-filters-badge" data-count="0">0</span>
+              </button>
+              <button type="button" id="explore-clear-search" class="btn btn-tertiary btn-sm" hidden>Clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band-sage" style="padding-top: 0;">
+        <div class="container">
+          <div class="toolbar">
+            <div class="filter-bar filter-bar-scroll" data-sliding-tabs role="group" aria-label="Filter by category">
+              <button type="button" class="filter-tab is-active" data-explore-cat="all">All categories</button>
+              <button type="button" class="filter-tab" data-explore-cat="Icons">Icons</button>
+              <button type="button" class="filter-tab" data-explore-cat="Fonts & Typography">Fonts &amp; Typography</button>
+              <button type="button" class="filter-tab" data-explore-cat="Colors & Gradients">Colors &amp; Gradients</button>
+              <button type="button" class="filter-tab" data-explore-cat="Open Source">Open Source</button>
+            </div>
+            <span id="explore-results-count" class="body-sm tabular-nums">Loading resources...</span>
+          </div>
+
+          <div class="hick-filter-panel" id="explore-filters-panel" hidden>
+            <div class="hick-filter-panel-inner">
+              <div class="hick-filter-grid">
+                <div class="field-group">
+                  <label for="explore-license-select" class="field-label">License</label>
+                  <select id="explore-license-select" class="select">
+                    <option value="all">All licenses</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="explore-verification-select" class="field-label">Verification</label>
+                  <select id="explore-verification-select" class="select">
+                    <option value="all">All sources</option>
+                    <option value="verified">Verified curated</option>
+                    <option value="community">Community &amp; pending</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <span class="field-label">Curation</span>
+                  <div>
+                    <button type="button" id="explore-featured-toggle" class="filter-tab" aria-pressed="false" style="border: 1px solid var(--color-border-subtle);">Featured only</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-group">
+                <div class="field-label-row">
+                  <span class="field-label" style="margin:0;">Topic tags</span>
+                  <span class="caption" id="explore-tag-summary-hint">Select multiple tags to narrow results</span>
+                </div>
+                <div class="facet-tag-list" id="explore-tag-filters" role="group" aria-label="Filter by tags" style="border-top:0; margin-top:0; padding-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="active-filters-bar" id="explore-active-filters" hidden aria-live="polite"></div>
+
+          <div class="grid-3" id="explore-grid">
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+          </div>
+
+          <nav id="explore-pagination" class="pagination-bar" aria-label="Explore pagination" hidden></nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <a href="/index.html" class="brand-link" aria-label="Zeno Home">
+              <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14L5 18h14" /></svg></span>
+              <span class="brand-wordmark" style="color: var(--color-dark-ink);">Zeno</span>
+            </a>
+            <p class="body-sm" style="color: var(--color-dark-body); max-width: 34ch;">Discover resources. Create faster. Build better.</p>
+          </div>
+          <div>
+            <h3 class="footer-heading">Categories</h3>
+            <ul class="footer-links">
+              <li><a href="/icons.html">Icons</a></li>
+              <li><a href="/fonts.html">Fonts &amp; Typography</a></li>
+              <li><a href="/colors.html">Colors &amp; Gradients</a></li>
+              <li><a href="/open-source.html">Open Source</a></li>
+              <li><a href="/explore.html">Explore All</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">Tools</h3>
+            <ul class="footer-links">
+              <li><a href="/icons.html#icon-workbench">SVG Icon Browser</a></li>
+              <li><a href="/fonts.html#font-previewer-section">Font Previewer</a></li>
+              <li><a href="/colors.html#palette-generator-section">Palette Generator</a></li>
+              <li><a href="/colors.html#contrast-checker-section">WCAG Contrast Checker</a></li>
+              <li><a href="/favorites.html">Saved Favorites</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">Project &amp; Legal</h3>
+            <ul class="footer-links">
+              <li><a href="/about.html">About Zeno</a></li>
+              <li><a href="/about.html#submit">Submit a Resource</a></li>
+              <li><a href="/privacy.html">Privacy Policy</a></li>
+              <li><a href="/terms.html">Terms &amp; Conditions</a></li>
+              <li><a href="/cookies.html">Cookie Policy</a></li>
+              <li><a href="/licenses.html">Licenses &amp; Attribution</a></li>
+              <li><a href="/about.html#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-copyright-year>2026</span> Zeno Developer Resource Hub</span>
+          <span>Static HTML5, CSS3 &amp; Vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

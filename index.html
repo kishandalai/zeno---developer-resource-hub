@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zeno — Developer Resource Hub & Design Utilities</title>
+    <meta name="description" content="Discover curated icon libraries, preview Google Fonts, build accessible color palettes and gradients, and explore open-source tools on Zeno." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#9fe870" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zeno" />
+    <meta property="og:title" content="Zeno — Developer Resource Hub & Design Utilities" />
+    <meta property="og:description" content="Discover curated icon libraries, preview Google Fonts, build accessible color palettes and gradients, and explore open-source tools on Zeno." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zeno — Developer Resource Hub & Design Utilities" />
+    <meta name="twitter:description" content="Discover curated icon libraries, preview Google Fonts, build accessible color palettes and gradients, and explore open-source tools on Zeno." />
+    <script src="/assets/js/theme-boot.js"></script>
+    <link rel="stylesheet" href="/assets/css/variables.css" />
+    <link rel="stylesheet" href="/assets/css/global.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css" />
+    <link rel="modulepreload" href="/assets/js/app.js" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Zeno",
+        "description": "Developer Resource Hub for icons, fonts, color utilities, and curated open-source projects.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "/explore.html?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+  </head>
+  <body data-page="home">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/index.html" class="brand-link" aria-label="Zeno Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 6h14L5 18h14" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">Zeno</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/explore.html" class="nav-link">Explore</a>
+          <a href="/about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+
+          <a href="/favorites.html" class="icon-btn" aria-label="Saved favorites">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
+            <span class="fav-count-indicator" data-fav-count data-count="0"></span>
+          </a>
+
+          <button type="button" class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16" />
+              <path d="M4 12h16" />
+              <path d="M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="/index.html" class="mobile-nav-link">Home</a>
+          <a href="/explore.html" class="mobile-nav-link">Explore</a>
+          <a href="/icons.html" class="mobile-nav-link">Icons</a>
+          <a href="/fonts.html" class="mobile-nav-link">Fonts &amp; Typography</a>
+          <a href="/colors.html" class="mobile-nav-link">Colors &amp; Gradients</a>
+          <a href="/open-source.html" class="mobile-nav-link">Open Source</a>
+          <a href="/about.html" class="mobile-nav-link">About</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Band (Open Canvas + Antigravity-Inspired Interactive Dots) -->
+      <section class="band band-hero band-hero-dots">
+        <canvas class="hero-dots-canvas" id="hero-dots-canvas" aria-hidden="true"></canvas>
+        <div class="container hero-open">
+          <div class="hero-copy hero-copy-centered">
+            <h1 class="display-xl hero-headline-rotator hero-reveal" data-hero-step="1">
+              <span class="hero-headline-line">Discover
+                <span class="word-rotator" data-word-rotator data-interval="2600">
+                  <span class="word-rotator-track" aria-hidden="true">
+                    <span class="word-rotator-word is-active">icons</span>
+                    <span class="word-rotator-word">fonts</span>
+                    <span class="word-rotator-word">colors</span>
+                    <span class="word-rotator-word">tools</span>
+                  </span>
+                  <span class="sr-only">icons, fonts, colors, and open-source tools</span>
+                </span><span class="word-rotator-period">.</span></span>
+              <span class="hero-headline-sub">Create faster. Build better.</span>
+            </h1>
+            <p class="body-lg hero-reveal" data-hero-step="2">
+              Icons, fonts, colors, and open-source tools — all in one fast workspace.
+            </p>
+
+            <form class="hero-search-form hero-reveal" data-hero-step="3" id="hero-search-form" role="search">
+              <div class="hero-search-wrap">
+                <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <label for="hero-search-input" class="sr-only">Search developer resources</label>
+                <input
+                  type="search"
+                  id="hero-search-input"
+                  class="input hero-search-input"
+                  placeholder="Search Lucide, Manrope, OKLCH, Vite, Tailwind..."
+                  autocomplete="off"
+                />
+              </div>
+              <button type="submit" class="btn btn-primary" data-magnetic>Search</button>
+            </form>
+
+            <div class="hero-shortcuts hero-reveal" data-hero-step="4">
+              <span class="caption">Jump to:</span>
+              <a href="/icons.html" class="hero-shortcut-link">SVG Icons</a>
+              <a href="/fonts.html" class="hero-shortcut-link">Font Previewer</a>
+              <a href="/colors.html" class="hero-shortcut-link">Contrast Checker</a>
+              <a href="/open-source.html" class="hero-shortcut-link">Open Source</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Four Main Resource Categories -->
+      <section class="band band-white">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 class="display-md">Four focused categories</h2>
+              <p class="body-md">Curated references paired with working browser utilities.</p>
+            </div>
+            <a href="/explore.html" class="btn btn-tertiary btn-sm">Browse full directory</a>
+          </div>
+
+          <div class="grid-4">
+            <a href="/icons.html" class="card card-sage card-interactive category-card">
+              <div class="field-group" style="gap: var(--space-md);">
+                <span class="category-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="6" height="6" rx="1" />
+                    <rect x="14" y="4" width="6" height="6" rx="1" />
+                    <rect x="4" y="14" width="6" height="6" rx="1" />
+                    <rect x="14" y="14" width="6" height="6" rx="1" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="display-xs" style="margin-bottom: 6px;">Icons</h3>
+                  <p class="body-sm">Resize, recolor, and copy clean SVGs in one click.</p>
+                </div>
+              </div>
+              <div class="category-card-footer">
+                <span id="count-icons" class="caption tabular-nums"><span id="count-icons-libs">7</span> libraries, <span id="count-icons-svgs">72</span> SVGs</span>
+                <span>Browse</span>
+              </div>
+            </a>
+
+            <a href="/fonts.html" class="card card-sage card-interactive category-card">
+              <div class="field-group" style="gap: var(--space-md);">
+                <span class="category-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 20h3" />
+                    <path d="M14 20h7" />
+                    <path d="M6.9 15h6.9" />
+                    <path d="M5 20l6-16h2l7 16" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="display-xs" style="margin-bottom: 6px;">Fonts &amp; Typography</h3>
+                  <p class="body-sm">Test Google Fonts live, pair families, and copy CSS.</p>
+                </div>
+              </div>
+              <div class="category-card-footer">
+                <span id="count-fonts" class="caption tabular-nums"><span id="count-fonts-families">20</span> fonts, <span id="count-fonts-guides">8</span> guides</span>
+                <span>Preview</span>
+              </div>
+            </a>
+
+            <a href="/colors.html" class="card card-sage card-interactive category-card">
+              <div class="field-group" style="gap: var(--space-md);">
+                <span class="category-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="display-xs" style="margin-bottom: 6px;">Colors &amp; Gradients</h3>
+                  <p class="body-sm">Generate palettes, CSS gradients, and WCAG contrast checks.</p>
+                </div>
+              </div>
+              <div class="category-card-footer">
+                <span id="count-colors" class="caption tabular-nums"><span id="count-colors-tools">4</span> tools, <span id="count-colors-palettes">8</span> palettes</span>
+                <span>Open tools</span>
+              </div>
+            </a>
+
+            <a href="/open-source.html" class="card card-sage card-interactive category-card">
+              <div class="field-group" style="gap: var(--space-md);">
+                <span class="category-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m18 16 4-4-4-4" />
+                    <path d="m6 8-4 4 4 4" />
+                    <path d="m14.5 4-5 16" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="display-xs" style="margin-bottom: 6px;">Open Source</h3>
+                  <p class="body-sm">Vetted GitHub repos, UI kits, CSS tools, and starters.</p>
+                </div>
+              </div>
+              <div class="category-card-footer">
+                <span id="count-os" class="caption tabular-nums"><span id="count-os-repos">35</span> curated repos</span>
+                <span>Explore</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Resources Band (White Cards on Sage Canvas) -->
+      <section class="band band-sage">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 class="display-md">Featured resources</h2>
+              <p class="body-md">Picked for clear docs, clean licenses, and daily utility.</p>
+            </div>
+            <a href="/explore.html" class="btn btn-primary btn-sm">View all resources</a>
+          </div>
+
+          <div class="grid-3" id="home-featured-grid">
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Added Band (Centered Editorial Hairline Ledger) -->
+      <section class="band band-white">
+        <div class="container">
+          <div class="section-header section-header-centered">
+            <div class="section-header-copy">
+              <h2 class="display-md">Recently added</h2>
+              <p class="body-md">Latest entries from the Zeno catalog.</p>
+            </div>
+          </div>
+
+          <div class="recent-feed-wrap">
+            <div class="recent-feed" id="home-recent-list" role="region" aria-label="Recently added resources">
+              <div class="recent-row-skeleton" aria-hidden="true"></div>
+              <div class="recent-row-skeleton" aria-hidden="true"></div>
+              <div class="recent-row-skeleton" aria-hidden="true"></div>
+              <div class="recent-row-skeleton" aria-hidden="true"></div>
+            </div>
+
+            <div class="recent-feed-footer">
+              <a href="/explore.html" class="btn btn-secondary btn-sm">Filter by category</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Polarity-Flipped Dark Callout Card (Wise Signature Dark Accent) -->
+      <section class="band band-white" style="padding-top: 0;">
+        <div class="container">
+          <div class="card card-dark" data-auth-callout style="padding: var(--space-3xl); gap: var(--space-xl);">
+            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap: var(--space-xl);">
+              <div style="max-width: 620px; display:flex; flex-direction:column; gap: var(--space-md);">
+                <h2 class="display-md" data-auth-callout-title style="color: var(--color-primary);">Optional accounts. No analytics. Free to use.</h2>
+                <p class="body-md" data-auth-callout-copy style="color: var(--color-dark-body);">
+                  Every tool runs free in your browser — sign in only if you want cross-device bookmark sync.
+                </p>
+              </div>
+              <div class="auth-callout-actions" style="display:flex; flex-wrap:wrap; gap: var(--space-md);">
+                <button type="button" class="btn btn-primary" data-open-auth="signup" data-auth-guest-only data-magnetic hidden>Create free account</button>
+                <a href="/favorites.html" class="btn btn-tertiary auth-callout-secondary-btn" data-auth-guest-only>Open favorites</a>
+                <a href="/favorites.html" class="btn btn-primary" data-auth-user-only data-magnetic hidden>Open saved favorites</a>
+                <button type="button" class="btn btn-tertiary auth-callout-secondary-btn" data-open-account="profile" data-auth-user-only hidden>Account settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <a href="/index.html" class="brand-link" aria-label="Zeno Home">
+              <span class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 6h14L5 18h14" />
+                </svg>
+              </span>
+              <span class="brand-wordmark" style="color: var(--color-dark-ink);">Zeno</span>
+            </a>
+            <p class="body-sm" style="color: var(--color-dark-body); max-width: 34ch;">
+              Discover resources. Create faster. Build better.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Categories</h3>
+            <ul class="footer-links">
+              <li><a href="/icons.html">Icons</a></li>
+              <li><a href="/fonts.html">Fonts &amp; Typography</a></li>
+              <li><a href="/colors.html">Colors &amp; Gradients</a></li>
+              <li><a href="/open-source.html">Open Source</a></li>
+              <li><a href="/explore.html">Explore All</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Tools</h3>
+            <ul class="footer-links">
+              <li><a href="/icons.html#icon-workbench">SVG Icon Browser</a></li>
+              <li><a href="/fonts.html#font-previewer-section">Font Previewer</a></li>
+              <li><a href="/colors.html#palette-generator-section">Palette Generator</a></li>
+              <li><a href="/colors.html#contrast-checker-section">WCAG Contrast Checker</a></li>
+              <li><a href="/favorites.html">Saved Favorites</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Project &amp; Legal</h3>
+            <ul class="footer-links">
+              <li><a href="/about.html">About Zeno</a></li>
+              <li><a href="/about.html#submit">Submit a Resource</a></li>
+              <li><a href="/privacy.html">Privacy Policy</a></li>
+              <li><a href="/terms.html">Terms &amp; Conditions</a></li>
+              <li><a href="/cookies.html">Cookie Policy</a></li>
+              <li><a href="/licenses.html">Licenses &amp; Attribution</a></li>
+              <li><a href="/about.html#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span data-copyright-year>2026</span> Zeno Developer Resource Hub</span>
+          <span>Assets belong to their owners — check <a href="/licenses.html" class="footer-inline-link">Licenses &amp; Attribution</a>.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

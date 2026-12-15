@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found — Zeno</title>
+    <meta name="description" content="The page you requested could not be found on Zeno. Search the directory or jump directly to icons, fonts, colors, or open-source tools." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#9fe870" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zeno" />
+    <meta property="og:title" content="Page Not Found — Zeno" />
+    <meta property="og:description" content="The page you requested could not be found on Zeno. Search the directory or jump directly to icons, fonts, colors, or open-source tools." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Page Not Found — Zeno" />
+    <meta name="twitter:description" content="The page you requested could not be found on Zeno. Search the directory or jump directly to icons, fonts, colors, or open-source tools." />
+    <script src="/assets/js/theme-boot.js"></script>
+    <link rel="stylesheet" href="/assets/css/variables.css" />
+    <link rel="stylesheet" href="/assets/css/global.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css" />
+  </head>
+  <body data-page="404">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/index.html" class="brand-link" aria-label="Zeno Home">
+          <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14L5 18h14" /></svg></span>
+          <span class="brand-wordmark">Zeno</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/explore.html" class="nav-link">Explore</a>
+          <a href="/about.html" class="nav-link">About</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <a href="/favorites.html" class="icon-btn" aria-label="Saved favorites">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg>
+            <span class="fav-count-indicator" data-fav-count data-count="0"></span>
+          </a>
+          <button type="button" class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="/index.html" class="mobile-nav-link">Home</a>
+          <a href="/explore.html" class="mobile-nav-link">Explore</a>
+          <a href="/icons.html" class="mobile-nav-link">Icons</a>
+          <a href="/fonts.html" class="mobile-nav-link">Fonts &amp; Typography</a>
+          <a href="/colors.html" class="mobile-nav-link">Colors &amp; Gradients</a>
+          <a href="/open-source.html" class="mobile-nav-link">Open Source</a>
+          <a href="/about.html" class="mobile-nav-link">About</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" style="flex:1;">
+      <section class="band band-hero">
+        <div class="container notfound-shell">
+          <div class="notfound-code tabular-nums" aria-hidden="true">404</div>
+          <h1 class="display-xl">This page could not be found</h1>
+          <p class="body-lg">
+            <code class="notfound-path mono" id="notfound-path-display">/</code> does not exist on Zeno. Search below or pick a tool.
+          </p>
+
+          <div id="notfound-suggestion" class="notfound-suggestion" hidden></div>
+
+          <form class="hero-search-form" id="notfound-search-form" role="search">
+            <label for="notfound-search-input" class="sr-only">Search Zeno developer resources</label>
+            <input type="search" id="notfound-search-input" class="input" placeholder="Search icons, fonts, colors, or open-source projects..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="notfound-actions">
+            <a href="/index.html" class="btn btn-primary" data-magnetic>Back to Home</a>
+            <a href="/explore.html" class="btn btn-tertiary">Explore directory</a>
+            <button type="button" class="btn btn-secondary" data-open-search>Open command palette</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band-white">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 class="display-md">Core destinations</h2>
+              <p class="body-md">Jump straight into any Zeno workbench or resource catalog.</p>
+            </div>
+          </div>
+          <div class="grid-4">
+            <a href="/icons.html" class="card card-sage card-interactive" style="gap: var(--space-sm);">
+              <h3 class="heading-card">Icon libraries</h3>
+              <p class="body-sm">Search, resize, recolor, and copy SVG icons across five open-source sets.</p>
+            </a>
+            <a href="/fonts.html" class="card card-sage card-interactive" style="gap: var(--space-sm);">
+              <h3 class="heading-card">Fonts &amp; typography</h3>
+              <p class="body-sm">Preview Google Fonts live, test pairings, and copy CSS declarations.</p>
+            </a>
+            <a href="/colors.html" class="card card-sage card-interactive" style="gap: var(--space-sm);">
+              <h3 class="heading-card">Colors &amp; gradients</h3>
+              <p class="body-sm">Generate palettes, build CSS gradients, convert formats, and verify WCAG contrast.</p>
+            </a>
+            <a href="/open-source.html" class="card card-sage card-interactive" style="gap: var(--space-sm);">
+              <h3 class="heading-card">Open source</h3>
+              <p class="body-sm">Browse curated GitHub repositories, libraries, templates, and developer tools.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <a href="/index.html" class="brand-link" aria-label="Zeno Home">
+              <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14L5 18h14" /></svg></span>
+              <span class="brand-wordmark" style="color: var(--color-dark-ink);">Zeno</span>
+            </a>
+            <p class="body-sm" style="color: var(--color-dark-body); max-width: 34ch;">Discover resources. Create faster. Build better.</p>
+          </div>
+          <div>
+            <h3 class="footer-heading">Categories</h3>
+            <ul class="footer-links">
+              <li><a href="/icons.html">Icons</a></li>
+              <li><a href="/fonts.html">Fonts &amp; Typography</a></li>
+              <li><a href="/colors.html">Colors &amp; Gradients</a></li>
+              <li><a href="/open-source.html">Open Source</a></li>
+              <li><a href="/explore.html">Explore All</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">Tools</h3>
+            <ul class="footer-links">
+              <li><a href="/icons.html#icon-workbench">SVG Icon Browser</a></li>
+              <li><a href="/fonts.html#font-previewer-section">Font Previewer</a></li>
+              <li><a href="/colors.html#palette-generator-section">Palette Generator</a></li>
+              <li><a href="/colors.html#contrast-checker-section">WCAG Contrast Checker</a></li>
+              <li><a href="/favorites.html">Saved Favorites</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">Project &amp; Legal</h3>
+            <ul class="footer-links">
+              <li><a href="/about.html">About Zeno</a></li>
+              <li><a href="/about.html#submit">Submit a Resource</a></li>
+              <li><a href="/privacy.html">Privacy Policy</a></li>
+              <li><a href="/terms.html">Terms &amp; Conditions</a></li>
+              <li><a href="/cookies.html">Cookie Policy</a></li>
+              <li><a href="/licenses.html">Licenses &amp; Attribution</a></li>
+              <li><a href="/about.html#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-copyright-year>2026</span> Zeno Developer Resource Hub</span>
+          <span>Static HTML5, CSS3 &amp; Vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>
